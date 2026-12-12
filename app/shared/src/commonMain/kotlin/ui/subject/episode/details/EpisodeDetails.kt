@@ -114,6 +114,7 @@ import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.episode_danmaku_match_change
 import me.him188.ani.app.ui.lang.media_selector_sources
 import me.him188.ani.app.ui.lang.subject_episode_close_selector
+import me.him188.ani.app.ui.lang.subject_episode_danmaku_list_title
 import me.him188.ani.app.ui.lang.subject_episode_related_recommendations
 import me.him188.ani.app.ui.lang.subject_episode_select_media_source
 import me.him188.ani.app.ui.lang.subject_episode_wish_change_to
@@ -741,7 +742,7 @@ fun EpisodeDetails(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            "弹幕列表",
+                            stringResource(Lang.subject_episode_danmaku_list_title),
                             Modifier.weight(1f),
                             style = MaterialTheme.typography.titleLarge,
                         )
