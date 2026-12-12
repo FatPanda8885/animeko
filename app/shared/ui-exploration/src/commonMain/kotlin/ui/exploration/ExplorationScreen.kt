@@ -101,6 +101,7 @@ import me.him188.ani.app.ui.foundation.layout.paneHorizontalPadding
 import me.him188.ani.app.ui.foundation.layout.plus
 import me.him188.ani.app.ui.foundation.rememberHorizontalScrollControlState
 import me.him188.ani.app.ui.foundation.session.SelfAvatar
+import me.him188.ani.app.ui.foundation.text.AutoAbbreviatedText
 import me.him188.ani.app.ui.foundation.theme.AniThemeDefaults
 import me.him188.ani.app.ui.foundation.theme.appChromeHazeSource
 import me.him188.ani.app.ui.foundation.widgets.LocalToaster
@@ -109,6 +110,7 @@ import me.him188.ani.app.ui.lang.exploration_continue_watching
 import me.him188.ani.app.ui.lang.exploration_horizontal_scroll_tip
 import me.him188.ani.app.ui.lang.exploration_recommendations
 import me.him188.ani.app.ui.lang.exploration_schedule
+import me.him188.ani.app.ui.lang.exploration_schedule_short
 import me.him188.ani.app.ui.lang.exploration_search
 import me.him188.ani.app.ui.lang.exploration_settings
 import me.him188.ani.app.ui.lang.exploration_title
@@ -284,30 +286,10 @@ fun ExplorationScreen(
                     NavTitleHeader(
                         title = { Text(stringResource(Lang.exploration_trending), softWrap = false) },
                         trailingActions = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                // 窄屏上放不下时 (如英文) 新番时间表的文字先省略, "更多" 总是完整显示
-                                TextButton(
-                                    { navigator.navigateSchedule() },
-                                    Modifier.weight(1f, fill = false),
-                                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                                ) {
-                                    Icon(Icons.Rounded.CalendarMonth, null, Modifier.size(ButtonDefaults.IconSize))
-                                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                                    Text(
-                                        stringResource(Lang.exploration_schedule),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-                                TextButton({ navigator.navigateTrendingRanking() }) {
-                                    Text(stringResource(Lang.exploration_trending_more), softWrap = false)
-                                    Icon(
-                                        Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                                        null,
-                                        Modifier.size(ButtonDefaults.IconSize),
-                                    )
-                                }
-                            }
+                            TrendingHeaderTrailingActions(
+                                onNavigateSchedule = { navigator.navigateSchedule() },
+                                onNavigateTrendingRanking = { navigator.navigateTrendingRanking() },
+                            )
                         },
                     )
 
@@ -428,6 +410,42 @@ fun ExplorationScreen(
                     }
                 },
                 layoutParams = layoutParams,
+            )
+        }
+    }
+}
+
+/**
+ * 首页 Trending 区块头右侧的操作按钮.
+ *
+ * 新番时间表的文字在窄屏放不下时 (如英文) 显示短文案, "更多" 总是完整显示.
+ */
+@Composable
+internal fun TrendingHeaderTrailingActions(
+    onNavigateSchedule: () -> Unit,
+    onNavigateTrendingRanking: () -> Unit,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        TextButton(
+            onNavigateSchedule,
+            Modifier.weight(1f, fill = false),
+            contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+        ) {
+            Icon(Icons.Rounded.CalendarMonth, null, Modifier.size(ButtonDefaults.IconSize))
+            Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+            AutoAbbreviatedText(
+                fullText = stringResource(Lang.exploration_schedule),
+                compactText = stringResource(Lang.exploration_schedule_short),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        TextButton(onNavigateTrendingRanking) {
+            Text(stringResource(Lang.exploration_trending_more), softWrap = false)
+            Icon(
+                Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                null,
+                Modifier.size(ButtonDefaults.IconSize),
             )
         }
     }
